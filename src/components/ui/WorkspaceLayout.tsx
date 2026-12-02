@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 
+import { SECONDARY_BUTTON } from "@/components/ui/buttonStyles";
 import { PanelTabs } from "@/components/ui/PanelTabs";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -50,7 +51,7 @@ export function WorkspaceLayout({ header, editor, explanation, history }: Props)
         onClick={() => {
           setHistoryOpen((open) => !open);
         }}
-        className="rounded-panel border border-border px-3 py-1.5 text-sm"
+        className={SECONDARY_BUTTON}
       >
         {historyOpen
           ? `Hide ${history.label.toLowerCase()}`

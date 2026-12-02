@@ -13,6 +13,8 @@ export type Segment = Schemas["SegmentSchema"];
 export type ModelInfo = Schemas["ModelSchema"];
 export type HistoryPage = Schemas["HistoryResponse"];
 export type HistoryItem = Schemas["HistoryItemSchema"];
+export type Optimization = Schemas["OptimizationResponse"];
+export type OptimizeRequest = Schemas["OptimizeRequest"];
 export type AnalyzeRequest = Schemas["AnalyzeRequest"];
 export type Analysis = Schemas["AnalyzeResponse"];
 export type Language = Explanation["language"];
@@ -173,6 +175,12 @@ export const api = {
     apiRequest<Explanation>("/api/v1/explanations", { method: "POST", body, signal }),
   getExplanation: (id: string, signal?: AbortSignal) =>
     apiRequest<Explanation>(`/api/v1/explanations/${encodeURIComponent(id)}`, { signal }),
+  optimize: (id: string, body: OptimizeRequest, signal?: AbortSignal) =>
+    apiRequest<Optimization>(`/api/v1/explanations/${encodeURIComponent(id)}/optimize`, {
+      method: "POST",
+      body,
+      signal,
+    }),
   listHistory: (query: HistoryQuery, signal?: AbortSignal) =>
     apiRequest<HistoryPage>("/api/v1/explanations", {
       query: { limit: query.limit, cursor: query.cursor ?? undefined },

@@ -1,5 +1,7 @@
 import type { Explanation } from "@/api/client";
 import { Notice } from "@/components/ui/Notice";
+import { flags } from "@/config/flags";
+import { OptimizeButton } from "@/features/diff";
 import { useHighlight } from "@/features/highlight";
 import { FallbackNotice, ModelChip, ReExplainMenu } from "@/features/model-picker";
 import { lastNamePart } from "@/lib/inlineCode";
@@ -41,7 +43,14 @@ export function ExplanationResult({ explanation }: Props) {
         <ModelChip modelId={meta.model} models={workspace.models} />
         <ConfidenceBadge status={explanation.status} confidence={explanation.confidence} />
         {meta.cached ? <span className="text-xs text-fg-muted">Cached result</span> : null}
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          {flags.optimize ? (
+            <OptimizeButton
+              explanationId={explanation.id}
+              modelId={workspace.selectedModelId}
+              models={workspace.models}
+            />
+          ) : null}
           <ReExplainMenu
             models={workspace.models}
             currentModel={meta.model}

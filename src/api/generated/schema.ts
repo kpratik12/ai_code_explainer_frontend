@@ -88,6 +88,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/explanations/{explanation_id}/optimize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suggest an optimized version of an explained snippet
+         * @description Returns an AI suggestion that parsed in the same language and kept every function and class name. It is never executed, so its behaviour is not verified. If the LLM is unavailable or its answer fails validation, the response is 200 with `status: "degraded"` and no `optimized_code`. 404 while FEATURE_OPTIMIZE_DIFF is off.
+         */
+        post: operations["create_optimization_api_v1_explanations__explanation_id__optimize_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/models": {
         parameters: {
             query?: never;
@@ -384,6 +404,54 @@ export interface components {
         ModelsResponse: {
             /** Models */
             models: components["schemas"]["ModelSchema"][];
+        };
+        /**
+         * OptimizationResponse
+         * @description An AI-suggested rewrite of an explained snippet. Not verified: it is never executed.
+         */
+        OptimizationResponse: {
+            /** Assumptions */
+            assumptions: string[];
+            /**
+             * Changes
+             * @description What changed, as plain text with inline code.
+             */
+            changes: string[];
+            /** Confidence */
+            confidence: ("high" | "medium" | "low") | null;
+            /** Degraded Reason */
+            degraded_reason: ("llm_not_configured" | "llm_unavailable" | "llm_error" | "invalid_output") | null;
+            /** Explanation Id */
+            explanation_id: string;
+            /**
+             * Language
+             * @enum {string}
+             */
+            language: "python" | "javascript";
+            meta: components["schemas"]["ExplanationMetaSchema"];
+            /**
+             * Optimized Code
+             * @description The suggestion; null when degraded. It parsed and kept every definition.
+             */
+            optimized_code: string | null;
+            /**
+             * Original Code
+             * @description The stored code, with secrets redacted.
+             */
+            original_code: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "low_confidence" | "degraded";
+        };
+        /**
+         * OptimizeRequest
+         * @description Which model to ask. `model` must be an enabled ID from GET /models (default if omitted).
+         */
+        OptimizeRequest: {
+            /** Model */
+            model?: string | null;
         };
         /**
          * ProblemDetails
@@ -766,6 +834,62 @@ export interface operations {
             };
             /** @description Input too large */
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                    "application/problem+json": unknown;
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                    "application/problem+json": unknown;
+                };
+            };
+            /** @description Rate limited (see `Retry-After`) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemDetails"];
+                    "application/problem+json": unknown;
+                };
+            };
+        };
+    };
+    create_optimization_api_v1_explanations__explanation_id__optimize_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                explanation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OptimizeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OptimizationResponse"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

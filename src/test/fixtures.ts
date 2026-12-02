@@ -1,4 +1,4 @@
-import type { Analysis, Explanation, HistoryItem, ModelInfo } from "@/api/client";
+import type { Analysis, Explanation, HistoryItem, ModelInfo, Optimization } from "@/api/client";
 
 /** Test-only model fixtures (synthetic IDs; real IDs come only from GET /models). */
 export const MODELS: ModelInfo[] = [
@@ -121,6 +121,24 @@ export function makeAnalysis(overrides: Partial<Analysis> = {}): Analysis {
     syntax_errors: [],
     truncated: false,
     redactions: 0,
+    ...overrides,
+  };
+}
+
+export const OPTIMIZED_CODE = "def total(values):\n    return sum(values)\n";
+
+export function makeOptimization(overrides: Partial<Optimization> = {}): Optimization {
+  return {
+    explanation_id: "exp_01TEST",
+    status: "ok",
+    degraded_reason: null,
+    language: "python",
+    original_code: CODE,
+    optimized_code: OPTIMIZED_CODE,
+    changes: ["`total` returns the `sum` of `values` directly."],
+    confidence: "high",
+    assumptions: [],
+    meta: { ...makeExplanation().meta, prompt_version: "optimize.v1" },
     ...overrides,
   };
 }

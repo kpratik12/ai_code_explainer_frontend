@@ -161,11 +161,40 @@ export async function mockApi(page: Page, mocks: ApiMocks = {}): Promise<void> {
       await json(route, result.status, result.body, result.headers);
     } else if (url.pathname === "/api/v1/explanations") {
       await json(route, 200, { items: mocks.history ?? [], next_cursor: null });
+    } else if (url.pathname.endsWith("/optimize")) {
+      const body = request.postDataJSON() as Record<string, unknown>;
+      const model = typeof body.model === "string" ? body.model : "test/model-a";
+      await json(route, 200, optimization(url.pathname.split("/").at(-2) ?? "", model));
     } else {
       const id = url.pathname.split("/").pop() ?? "";
       await json(route, 200, mocks.details?.[id] ?? explanation(id));
     }
   });
+}
+
+export const OPTIMIZED_CODE = "def total(values):\n    return sum(values)\n";
+
+/** A suggestion for CODE, shaped like the backend's OptimizationResponse. */
+export function optimization(explanationId: string, model: string) {
+  return {
+    explanation_id: explanationId,
+    status: "ok",
+    degraded_reason: null,
+    language: "python",
+    original_code: CODE,
+    optimized_code: OPTIMIZED_CODE,
+    changes: ["`total` returns the `sum` of `values` directly."],
+    confidence: "high",
+    assumptions: [],
+    meta: {
+      model,
+      requested_model: model,
+      fallback_used: false,
+      prompt_version: "optimize.v1",
+      cached: false,
+      redactions: 0,
+    },
+  };
 }
 
 /** Problem+json body like the backend's. */

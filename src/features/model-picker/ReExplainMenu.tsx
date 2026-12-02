@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 
 import type { ModelInfo } from "@/api/client";
+import { SECONDARY_BUTTON } from "@/components/ui/buttonStyles";
 
 type Props = {
   models: readonly ModelInfo[] | undefined;
@@ -36,8 +37,9 @@ export function ReExplainMenu({ models, currentModel, disabled, onReExplain }: P
         onClick={() => {
           setOpen((value) => !value);
         }}
-        className="rounded-panel border border-border px-2 py-1 text-xs disabled:opacity-50"
+        className={SECONDARY_BUTTON}
       >
+        <span aria-hidden="true">↻</span>
         Re-explain with…
       </button>
       {open ? (

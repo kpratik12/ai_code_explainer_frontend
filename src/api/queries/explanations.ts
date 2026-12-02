@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { api, type ExplainRequest, type Explanation } from "@/api/client";
+import { api, type ExplainRequest, type Explanation, type OptimizeRequest } from "@/api/client";
 
 export const HISTORY_PAGE_SIZE = 20;
 
@@ -29,6 +29,19 @@ export function useExplainMutation() {
       queryClient.setQueryData(explanationKeys.detail(explanation.id), explanation);
       void queryClient.invalidateQueries({ queryKey: explanationKeys.history() });
     },
+  });
+}
+
+export type OptimizeVariables = { explanationId: string; request: OptimizeRequest };
+
+/**
+ * Ask for an AI-optimized version of a stored explanation's code. Suggestions are not stored
+ * server-side, so no cached query changes.
+ */
+export function useOptimizeMutation() {
+  return useMutation({
+    mutationFn: ({ explanationId, request }: OptimizeVariables) =>
+      api.optimize(explanationId, request),
   });
 }
 

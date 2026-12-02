@@ -8,6 +8,7 @@ const booleanFlag = z
 const envSchema = z.object({
   VITE_API_BASE_URL: z.url(),
   VITE_FEATURE_HISTORY: booleanFlag,
+  VITE_FEATURE_OPTIMIZE: booleanFlag,
 });
 
 export type Env = z.infer<typeof envSchema>;

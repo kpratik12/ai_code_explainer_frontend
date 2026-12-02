@@ -23,7 +23,11 @@ export default defineConfig({
     // A separate outDir keeps the e2e build (fake API URL) away from the real dist/.
     command: `vite build --outDir dist-e2e && vite preview --outDir dist-e2e --port ${String(PORT)} --strictPort`,
     url: `http://localhost:${String(PORT)}`,
-    env: { VITE_API_BASE_URL: E2E_API_URL, VITE_FEATURE_HISTORY: "true" },
+    env: {
+      VITE_API_BASE_URL: E2E_API_URL,
+      VITE_FEATURE_HISTORY: "true",
+      VITE_FEATURE_OPTIMIZE: "true",
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

@@ -51,6 +51,7 @@ The UI is a single workspace with three panels: history, the Monaco editor, and 
 - Hover over or focus a sentence number, segment chip or inline identifier to highlight its code. Moving the cursor in the editor highlights the matching sentences.
 - The model list comes only from the backend's `GET /api/v1/models`. Your choice is saved in `localStorage`. A chip shows which model answered, with a notice if a fallback model answered instead.
 - To show history, set `VITE_FEATURE_HISTORY=true` here and `FEATURE_HISTORY=true` in the backend, then rebuild.
+- To show the **Optimize** button, set `VITE_FEATURE_OPTIMIZE=true` here and `FEATURE_OPTIMIZE_DIFF=true` in the backend, then rebuild. It opens a side-by-side diff of your code and an AI-suggested version. The backend checks that the suggestion parses and keeps every function and class name, but never runs it, so it is labelled "AI suggestion — not verified".
 
 ## API types
 

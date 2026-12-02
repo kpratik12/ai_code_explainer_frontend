@@ -187,3 +187,24 @@ test("long history and explanations stay inside the viewport", async ({ page }) 
   expect(code).not.toBeNull();
   if (panel && code) expect(code.x + code.width).toBeLessThanOrEqual(panel.x + panel.width);
 });
+
+test("optimize opens a diff modal with the flag on", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/e/exp_first");
+
+  const explanationRegion = page.getByRole("region", { name: "Explanation" });
+  const optimizeButton = explanationRegion.getByRole("button", { name: "Optimize" });
+  await optimizeButton.click();
+
+  const dialog = page.getByRole("dialog", { name: "AI-optimized version" });
+  await expect(dialog.getByText("AI suggestion — not verified")).toBeVisible();
+  await expect(dialog.locator(".monaco-diff-editor")).toBeVisible();
+  await expect(dialog.locator(".monaco-diff-editor .editor.modified")).toContainText(
+    "return sum(values)",
+  );
+  await expect(dialog.getByText("directly.")).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(optimizeButton).toBeFocused();
+});

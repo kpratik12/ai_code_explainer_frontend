@@ -14,6 +14,10 @@ vi.mock("@/features/explain/MonacoEditor", async () => {
   const { FakeEditor } = await import("@/test/FakeEditor");
   return { MonacoEditor: FakeEditor };
 });
+vi.mock("@/features/diff/MonacoDiff", async () => {
+  const { FakeDiffEditor } = await import("@/test/FakeDiffEditor");
+  return { MonacoDiff: FakeDiffEditor };
+});
 
 beforeAll(() => {
   server.listen({ onUnhandledFrame: "error" });

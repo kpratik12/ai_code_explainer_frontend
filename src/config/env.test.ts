@@ -5,13 +5,21 @@ describe("parseEnv", () => {
     const env = parseEnv({
       VITE_API_BASE_URL: "http://localhost:8000",
       VITE_FEATURE_HISTORY: "true",
+      VITE_FEATURE_OPTIMIZE: "true",
     });
 
-    expect(env).toEqual({ VITE_API_BASE_URL: "http://localhost:8000", VITE_FEATURE_HISTORY: true });
+    expect(env).toEqual({
+      VITE_API_BASE_URL: "http://localhost:8000",
+      VITE_FEATURE_HISTORY: true,
+      VITE_FEATURE_OPTIMIZE: true,
+    });
   });
 
   it("defaults flags to off", () => {
-    expect(parseEnv({ VITE_API_BASE_URL: "http://a.test" }).VITE_FEATURE_HISTORY).toBe(false);
+    const env = parseEnv({ VITE_API_BASE_URL: "http://a.test" });
+
+    expect(env.VITE_FEATURE_HISTORY).toBe(false);
+    expect(env.VITE_FEATURE_OPTIMIZE).toBe(false);
   });
 
   it("rejects a missing or invalid API URL without echoing values", () => {
