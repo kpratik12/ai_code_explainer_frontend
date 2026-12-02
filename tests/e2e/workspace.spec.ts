@@ -140,3 +140,50 @@ test("rate-limited requests show a Retry-After countdown", async ({ page }) => {
   await expect(page.getByText("Too many requests", { exact: true })).toBeVisible();
   await expect(page.getByText(/You can try again in \d+ seconds?\./)).toBeVisible();
 });
+
+const HISTORY_ROWS = 40;
+const LONG_IDENTIFIER = `\`${"very_long_identifier_".repeat(8)}\``;
+
+test("long history and explanations stay inside the viewport", async ({ page }) => {
+  await mockApi(page, {
+    history: Array.from({ length: HISTORY_ROWS }, (_, index) => ({
+      id: `exp_h${String(index)}`,
+      created_at: "2026-01-15T12:00:00Z",
+      language: "python",
+      status: "ok",
+      model: "test/model-b",
+      requested_model: "test/model-b",
+      fallback_used: false,
+      preview: "def total(values):",
+      summary: "A past explanation.",
+    })),
+    details: {
+      exp_long: explanation(
+        "exp_long",
+        {},
+        {
+          sentences: [
+            { text: `It uses ${LONG_IDENTIFIER}.`, segment_ids: ["seg_1"], identifiers: [] },
+          ],
+        },
+      ),
+    },
+  });
+  await page.goto("/e/exp_long");
+
+  const history = page.getByRole("region", { name: "History" });
+  await expect(history.getByRole("link")).toHaveCount(HISTORY_ROWS);
+  const explanationRegion = page.getByRole("region", { name: "Explanation" });
+  await expect(explanationRegion.getByText(/very_long_identifier_/)).toBeVisible();
+
+  const overflow = await page.evaluate(() => {
+    const doc = document.documentElement;
+    return { x: doc.scrollWidth - window.innerWidth, y: doc.scrollHeight - window.innerHeight };
+  });
+  expect(overflow).toEqual({ x: 0, y: 0 });
+  const panel = await explanationRegion.boundingBox();
+  const code = await explanationRegion.getByText(/very_long_identifier_/).boundingBox();
+  expect(panel).not.toBeNull();
+  expect(code).not.toBeNull();
+  if (panel && code) expect(code.x + code.width).toBeLessThanOrEqual(panel.x + panel.width);
+});

@@ -21,7 +21,9 @@ export function Panel({ titleId, title, actions, children, hideTitle = false }: 
         </h2>
         {actions}
       </header>
-      <div className="min-h-0 flex-1 overflow-auto">{children}</div>
+      {/* `relative` makes this the containing block, so absolutely positioned descendants
+          (e.g. `sr-only` labels) are clipped here instead of stretching the page. */}
+      <div className="relative min-h-0 flex-1 overflow-auto">{children}</div>
     </section>
   );
 }

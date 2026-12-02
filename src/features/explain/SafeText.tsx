@@ -22,7 +22,9 @@ export function SafeText({ text, resolveIdentifier, onHighlight, onClear }: Prop
         }
         const segmentIds = resolveIdentifier(part.value);
         const code = (
-          <code className="rounded bg-surface-muted px-1 font-mono text-[0.9em]">{part.value}</code>
+          <code className="rounded bg-surface-muted px-1 font-mono text-[0.9em] wrap-anywhere">
+            {part.value}
+          </code>
         );
         if (segmentIds.length === 0) {
           return <span key={key}>{code}</span>;
