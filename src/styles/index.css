@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--ce-bg);
+  --color-surface: var(--ce-surface);
+  --color-surface-muted: var(--ce-surface-muted);
+  --color-border: var(--ce-border);
+  --color-fg: var(--ce-fg);
+  --color-fg-muted: var(--ce-fg-muted);
+  --color-accent: var(--ce-accent);
+  --color-accent-fg: var(--ce-accent-fg);
+  --color-focus: var(--ce-focus);
+  --color-success: var(--ce-success);
+  --color-warning: var(--ce-warning);
+  --color-warning-bg: var(--ce-warning-bg);
+  --color-danger: var(--ce-danger);
+  --color-danger-bg: var(--ce-danger-bg);
+  --color-highlight: var(--ce-highlight);
+  --color-highlight-strong: var(--ce-highlight-strong);
+  --radius-panel: var(--ce-radius);
+  --font-mono: var(--ce-font-mono);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--ce-bg);
+  color: var(--ce-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ce-focus);
+  outline-offset: 2px;
+}
+
+/* Monaco decorations (class names set in features/highlight/useSegmentDecorations.ts). */
+.ce-segment-highlight {
+  background-color: var(--ce-highlight);
+}
+
+.ce-segment-glyph::before {
+  content: "▶";
+  color: var(--ce-highlight-strong);
+  font-size: 0.7rem;
+  padding-left: 0.2rem;
+}

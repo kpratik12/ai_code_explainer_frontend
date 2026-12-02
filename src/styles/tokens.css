@@ -1,0 +1,64 @@
+/* Design tokens. Components use these via Tailwind classes, never raw colors. */
+:root {
+  color-scheme: light;
+  --ce-bg: #f6f7f9;
+  --ce-surface: #ffffff;
+  --ce-surface-muted: #eef0f4;
+  --ce-border: #d5d9e0;
+  --ce-fg: #1b1f27;
+  --ce-fg-muted: #5a6272;
+  --ce-accent: #2952cc;
+  --ce-accent-fg: #ffffff;
+  --ce-focus: #2952cc;
+  --ce-success: #1d7a46;
+  --ce-warning: #8a5a00;
+  --ce-warning-bg: #fff4d6;
+  --ce-danger: #b3261e;
+  --ce-danger-bg: #fdecea;
+  --ce-highlight: rgb(255 214 10 / 0.35);
+  --ce-highlight-strong: #b38600;
+  --ce-radius: 0.5rem;
+  --ce-font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ce-bg: #11141a;
+    --ce-surface: #181c24;
+    --ce-surface-muted: #222733;
+    --ce-border: #343b4a;
+    --ce-fg: #e7eaf0;
+    --ce-fg-muted: #a3abba;
+    --ce-accent: #8fa9ff;
+    --ce-accent-fg: #0d1020;
+    --ce-focus: #8fa9ff;
+    --ce-success: #6fd39b;
+    --ce-warning: #f3c552;
+    --ce-warning-bg: #3a2f10;
+    --ce-danger: #ff8a80;
+    --ce-danger-bg: #3d1a18;
+    --ce-highlight: rgb(255 214 10 / 0.22);
+    --ce-highlight-strong: #f3c552;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ce-bg: #11141a;
+  --ce-surface: #181c24;
+  --ce-surface-muted: #222733;
+  --ce-border: #343b4a;
+  --ce-fg: #e7eaf0;
+  --ce-fg-muted: #a3abba;
+  --ce-accent: #8fa9ff;
+  --ce-accent-fg: #0d1020;
+  --ce-focus: #8fa9ff;
+  --ce-success: #6fd39b;
+  --ce-warning: #f3c552;
+  --ce-warning-bg: #3a2f10;
+  --ce-danger: #ff8a80;
+  --ce-danger-bg: #3d1a18;
+  --ce-highlight: rgb(255 214 10 / 0.22);
+  --ce-highlight-strong: #f3c552;
+}

@@ -1,0 +1,30 @@
+# --- Local config (VITE_* values are public, but .env is per machine) -------
+.env
+.env.*
+!.env.example
+
+# --- Node / build output ----------------------------------------------------
+node_modules/
+dist/
+dist-e2e/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Editors / OS -----------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Local agent settings ---------------------------------------------------
+.claude/settings.local.json

@@ -1,0 +1,15 @@
+# Code Explainer frontend, local run: the web UI only (unprivileged nginx on 8080).
+# VITE_* values come from .env and are baked in at build time. Start the backend first from its
+# own repository; the browser calls it on VITE_API_BASE_URL.
+name: code-explainer-frontend
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+        VITE_FEATURE_HISTORY: ${VITE_FEATURE_HISTORY:-false}
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    restart: unless-stopped

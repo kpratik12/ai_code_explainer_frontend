@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # openapi.json is the copy synced from the backend repo with `pnpm api:sync`.
+      - name: Generated API types match openapi.json
+        run: pnpm api:generate && git diff --exit-code -- src/api/generated
+      - name: Format (check)
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck
+      - name: Unit tests (with coverage thresholds)
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: Bundle size
+        run: pnpm size
+      - name: E2E
+        run: pnpm exec playwright install --with-deps chromium && pnpm e2e
